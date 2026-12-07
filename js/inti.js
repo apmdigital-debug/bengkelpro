@@ -75,6 +75,7 @@ var API = {
       if (!res.ok) {
         var er = res.error || {};
         if (er.code === 'AUTH_REQUIRED' && action !== 'auth.login') Sesi.berakhir(er.message);
+        if (er.code === 'LISENSI' && !/^lisensi\./.test(action)) { simpanLokal('galatLisensi', er.message || ''); Router.ke('aktivasi'); }
         throw new ApiError(er.code, er.message, er.fields);
       }
       if (!BACA[action] && action !== 'batch' && !NETRAL[action]) Data.setelahTulis(o.sesudah, res.sesudah);

@@ -22,6 +22,22 @@ Router.daftar('konfig', { publik: true, judul: 'Konfigurasi', render: function (
     '<ol class="kecil" style="line-height:22px;padding-left:18px"><li>Buka berkas <code>js/config.js</code> di folder frontend.</li><li>Isi <code>GAS_API_URL</code> dengan URL Aplikasi web yang berakhiran <code>/exec</code>.</li><li>Kirim ulang ke GitHub: <code>git add .</code> → <code>git commit -m "isi config"</code> → <code>git push</code>.</li></ol></div></div>';
 } });
 
+/* ---------- Aktivasi lisensi */
+Router.daftar('aktivasi', { publik: true, judul: 'Aktivasi', render: function (ctx) {
+  var info = bacaLokal('galatLisensi', '');
+  ctx.el.innerHTML = '<div class="layar-masuk"><div class="kartu-masuk"><div class="logo">' + ik('key', 'l') + '</div><h1 style="font-size:22px">Aktivasi Aplikasi</h1>' +
+    '<p class="sub">Masukkan kode aktivasi yang Anda terima dari penjual.</p>' +
+    (info ? '<div class="banner">' + ik('info') + '<span>' + h(info) + '</span></div>' : '') +
+    '<form class="form" id="fAktivasi" novalidate><div class="f"><label for="aKode">Kode aktivasi</label><input id="aKode" name="kode" placeholder="BPRO-XXXX-XXXX-XXXX" autocapitalize="characters" required></div>' +
+    '<div class="f"><label for="aNama">Nama bengkel</label><input id="aNama" name="namaBengkel" required></div>' +
+    '<div class="f"><label for="aEmail">Email Super Admin</label><input id="aEmail" name="emailSa" type="email" autocomplete="email" required></div>' +
+    '<button class="btn utama penuh" type="submit">Aktivasi</button></form></div></div>';
+  ctx.on('submit', '#fAktivasi', function (f, e) {
+    e.preventDefault(); var v = nilaiForm(f), btn = $('button[type=submit]', f);
+    tombolMuat(btn, T('lisensi.aktivasi', v)).then(function () { simpanLokal('galatLisensi', ''); toast('Aplikasi berhasil diaktivasi', 'ok'); Router.ke('masuk'); }, function (er) { tampilGalatForm(f, er); });
+  });
+} });
+
 /* ---------- Masuk & daftar */
 function brandLogin(set) {
   return '<div class="logo">' + (set.LOGO_URL ? '<img src="' + h(set.LOGO_URL) + '" alt="" style="width:100%;height:100%;object-fit:cover">' : ik('motorbike', 'xl')) + '</div><h1>' + h(set.NAMA_BENGKEL || 'BengkelPro') + '</h1><p class="sub">' + h(set.SUBJUDUL || 'Manajemen Bengkel') + '</p>';
