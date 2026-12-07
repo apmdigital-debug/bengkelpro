@@ -1,6 +1,6 @@
 /* Service worker BengkelPro: aset statis cache-dulu + segarkan di latar; navigasi jaringan-dulu
    dengan cadangan offline; permintaan ke Google Apps Script TIDAK PERNAH di-cache. */
-var CACHE = 'bengkelpro-1.0.0';
+var CACHE = 'bengkelpro-1.1.0';
 var ASET = [
   "./",
   "./index.html",
