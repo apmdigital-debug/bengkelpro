@@ -1,6 +1,6 @@
 /* Service worker BengkelPro: aset statis cache-dulu + segarkan di latar; navigasi jaringan-dulu
    dengan cadangan offline; permintaan ke Google Apps Script TIDAK PERNAH di-cache. */
-var CACHE = 'bengkelpro-1.1.0';
+var CACHE = 'bengkelpro-1.1.2';
 var ASET = [
   "./",
   "./index.html",
@@ -25,6 +25,7 @@ self.addEventListener('fetch', function (e) {
   var req = e.request, url = new URL(req.url);
   if (req.method !== 'GET') return;
   if (/script\.google(usercontent)?\.com$/.test(url.hostname) || /googleusercontent\.com$/.test(url.hostname) && url.pathname.indexOf('/macros/') >= 0) return;   // API: selalu jaringan
+  if (/\.pdf$/i.test(url.pathname)) return;   // PDF panduan: dibuka langsung dari jaringan, tidak masuk cache halaman
   if (req.mode === 'navigate') {
     e.respondWith(fetch(req).then(function (r) { var c = r.clone(); caches.open(CACHE).then(function (x) { x.put('./index.html', c); }); return r; }).catch(function () { return caches.match('./index.html'); }));
     return;
